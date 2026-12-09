@@ -3,17 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import "./BookingCard.css";
 
-export default function BookingCard({ car, user }) {
+export default function BookingCard({ car }) {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
   function handleReserve() {
     if (!car.available) {
       setMessage("Ce véhicule est actuellement indisponible.");
-      return;
-    }
-    if (!user) {
-      navigate("/connexion", { state: { from: `/voitures/${car.id}` } });
       return;
     }
     navigate(`/reservation/${car.id}`);
@@ -32,4 +28,3 @@ export default function BookingCard({ car, user }) {
     </aside>
   );
 }
-

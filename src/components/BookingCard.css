@@ -59,6 +59,13 @@
   outline-offset: 3px;
 }
 
+aside.booking-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .booking-card .booking-cta,
   .booking-card .booking-cta .booking-cta-arrow {

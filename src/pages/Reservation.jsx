@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import {
   Link,
-  Navigate,
   useLocation,
   useNavigate,
   useParams,
@@ -118,10 +117,6 @@ export default function Reservation({ cars, user, setBookings }) {
   const days = countDays(values.start, values.end);
   const total = days * pricePerDay;
 
-  if (!user) {
-    return <Navigate to="/connexion" replace />;
-  }
-
   if (car && !car.available) {
     return (
       <section className="res-page">
@@ -199,7 +194,12 @@ export default function Reservation({ cars, user, setBookings }) {
     };
 
     setBookings((list) => [booking, ...list]);
-    navigate("/espace-client");
+    if (user) {
+      navigate("/espace-client");
+    } else {
+      alert("Demande envoyée ! Nous vous contacterons pour confirmer.");
+      navigate("/");
+    }
   };
 
   return (
@@ -208,6 +208,12 @@ export default function Reservation({ cars, user, setBookings }) {
         <Link to={`/voitures/${car.id}`} className="res-back">
           <ArrowLeft size={16} /> Retour au véhicule
         </Link>
+
+        {!user && (
+          <p className="res-account-note">
+            Pour suivre votre réservation, <Link to="/inscription">inscrivez-vous</Link> avec le même email.
+          </p>
+        )}
 
         <h1>Finalisez votre réservation</h1>
         <p className="res-lead">
@@ -335,3 +341,4 @@ export default function Reservation({ cars, user, setBookings }) {
     </section>
   );
 }
+

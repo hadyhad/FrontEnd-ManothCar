@@ -12,7 +12,7 @@ export default function Auth({ mode, setUser }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (!email.includes("@") || password.length < 4) {
+    if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 4) {
       setError(
         "Veuillez saisir un e-mail valide et un mot de passe de 4 caractères minimum."
       );
@@ -131,4 +131,3 @@ export default function Auth({ mode, setUser }) {
     </section>
   );
 }
-
