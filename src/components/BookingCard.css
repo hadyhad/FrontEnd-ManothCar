@@ -1,0 +1,71 @@
+.booking-card .booking-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 28px;
+  background: linear-gradient(135deg, #d9b772 0%, #c9a45c 55%, #b78f45 100%);
+  color: #111111;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -10px rgba(201, 164, 92, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.booking-card .booking-cta .booking-cta-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #111111;
+  color: #d9b772;
+  transition: transform 0.18s ease;
+}
+
+.booking-card .booking-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 30px -12px rgba(201, 164, 92, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.booking-card .booking-cta:hover .booking-cta-arrow {
+  transform: translateX(4px);
+}
+
+.booking-card .booking-cta:active {
+  transform: translateY(0);
+  box-shadow:
+    0 6px 14px -8px rgba(201, 164, 92, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.booking-card .booking-cta:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-card .booking-cta,
+  .booking-card .booking-cta .booking-cta-arrow {
+    transition: none;
+  }
+  .booking-card .booking-cta:hover,
+  .booking-card .booking-cta:hover .booking-cta-arrow {
+    transform: none;
+  }
+}

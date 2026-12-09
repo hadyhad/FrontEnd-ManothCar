@@ -28,6 +28,28 @@ const emptyForm = {
   description: "",
 };
 
+function getStatusClass(status) {
+  if (status === "Confirmée") return "status-confirmed";
+  if (status === "Annulée") return "status-cancelled";
+  return "status-pending";
+}
+
+function formatBookedAt(booking) {
+  const rawDate = booking.createdAt || booking.bookedAt;
+  if (!rawDate) return null;
+
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  return parsed.toLocaleString("fr-FR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export default function Admin({
   user,
   setUser,
@@ -170,22 +192,35 @@ export default function Admin({
                 <p>Aucune réservation pour le moment.</p>
               </div>
             ) : (
-              bookings.slice(0, 5).map((b) => (
-                <div className="admin-booking-line" key={b.id}>
-                  <div>
-                    <strong>{b.carName}</strong>
-                    <small>
-                      {b.customer} · {b.email}
-                    </small>
+              bookings.slice(0, 5).map((b) => {
+                const bookedAtLabel = formatBookedAt(b);
+
+                return (
+                  <div className="admin-booking-line" key={b.id}>
+                    <div>
+                      <strong>{b.carName}</strong>
+                      <small>
+                        {b.customer} · {b.email}
+                      </small>
+                      <small>
+                        Location : {b.start} → {b.end} · {b.days} jour(s)
+                      </small>
+                      {bookedAtLabel && (
+                        <small>Réservée le {bookedAtLabel}</small>
+                      )}
+                      {b.status === "Annulée" && (
+                        <small className="cancelled-notice">
+                          Annulée par le client
+                        </small>
+                      )}
+                    </div>
+                    <strong>{money(b.total)}</strong>
+                    <span className={`status ${getStatusClass(b.status)}`}>
+                      {b.status}
+                    </span>
                   </div>
-                  <span>{money(b.total)}</span>
-                  <span
-                    className={`status status-${b.status === "Confirmée" ? "confirmed" : "pending"}`}
-                  >
-                    {b.status}
-                  </span>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </>
@@ -299,6 +334,18 @@ export default function Admin({
                     onChange={(e) => setForm({ ...form, year: e.target.value })}
                   />
                 </label>
+                <label>
+                  Disponibilité
+                  <select
+                    value={form.available ? "true" : "false"}
+                    onChange={(e) =>
+                      setForm({ ...form, available: e.target.value === "true" })
+                    }
+                  >
+                    <option value="true">Disponible</option>
+                    <option value="false">Indisponible</option>
+                  </select>
+                </label>
                 <label className="wide">
                   URL de l'image
                   <input
@@ -323,10 +370,11 @@ export default function Admin({
               <div className="form-actions">
                 <button
                   type="button"
-                  className="btn btn-outline"
+                  className="btn btn-cancel"
                   onClick={resetForm}
                 >
-                  Annuler
+                  {" "}
+                  Annuler{" "}
                 </button>
                 <button className="btn btn-gold" type="submit">
                   <Check size={16} /> Enregistrer
@@ -386,32 +434,43 @@ export default function Admin({
               <p>Aucune demande reçue.</p>
             </div>
           ) : (
-            bookings.map((b) => (
-              <div className="admin-booking-line booking-admin" key={b.id}>
-                <div>
-                  <strong>{b.carName}</strong>
-                  <small>
-                    {b.customer} · {b.email}
-                  </small>
-                  <small>
-                    {b.start} → {b.end} · {b.days} jour(s)
-                  </small>
+            bookings.map((b) => {
+              const bookedAtLabel = formatBookedAt(b);
+
+              return (
+                <div className="admin-booking-line booking-admin" key={b.id}>
+                  <div>
+                    <strong>{b.carName}</strong>
+                    <small>
+                      {b.customer} · {b.email}
+                    </small>
+                    <small>
+                      Location : {b.start} → {b.end} · {b.days} jour(s)
+                    </small>
+                    {bookedAtLabel && (
+                      <small>Réservée le {bookedAtLabel}</small>
+                    )}
+                    {b.status === "Annulée" && (
+                      <small className="cancelled-notice">
+                        Annulée par le client
+                      </small>
+                    )}
+                  </div>
+                  <strong>{money(b.total)}</strong>
+                  <select
+                    value={b.status}
+                    onChange={(e) => changeStatus(b.id, e.target.value)}
+                  >
+                    <option>En attente</option>
+                    <option>Confirmée</option>
+                    <option>Annulée</option>
+                  </select>
                 </div>
-                <strong>{money(b.total)}</strong>
-                <select
-                  value={b.status}
-                  onChange={(e) => changeStatus(b.id, e.target.value)}
-                >
-                  <option>En attente</option>
-                  <option>Confirmée</option>
-                  <option>Annulée</option>
-                </select>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       )}
     </section>
   );
 }
-

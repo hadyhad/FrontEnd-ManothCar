@@ -8,7 +8,13 @@ import {
 import { money } from "../data";
 import Auth from "./Auth";
 
-export default function ClientSpace({ user, setUser, bookings }) {
+function getStatusClass(status) {
+  if (status === "Confirmée") return "status-confirmed";
+  if (status === "Annulée") return "status-cancelled";
+  return "status-pending";
+}
+
+export default function ClientSpace({ user, setUser, bookings, setBookings }) {
   if (!user) {
     return <Auth mode="login" setUser={setUser} />;
   }
@@ -16,6 +22,21 @@ export default function ClientSpace({ user, setUser, bookings }) {
   const mine = bookings.filter((b) => b.email === user.email);
   const pendingCount = mine.filter((b) => b.status === "En attente").length;
   const confirmedCount = mine.filter((b) => b.status === "Confirmée").length;
+
+  function handleCancelBooking(bookingId) {
+    if (typeof setBookings !== "function") {
+      console.error("setBookings manque dans les props de ClientSpace !");
+      return;
+    }
+
+    setBookings((prev) =>
+      prev.map((booking) =>
+        booking.id === bookingId
+          ? { ...booking, status: "Annulée" }
+          : booking
+      )
+    );
+  }
 
   return (
     <section className="dashboard-page container">
@@ -78,12 +99,21 @@ export default function ClientSpace({ user, setUser, bookings }) {
                   jour(s)
                 </span>
               </div>
-              <strong>{money(b.total)}</strong>
-              <span
-                className={`status status-${b.status === "Confirmée" ? "confirmed" : "pending"}`}
-              >
-                {b.status}
-              </span>
+              <div className="booking-row-actions">
+                <strong>{money(b.total)}</strong>
+                <span className={`status ${getStatusClass(b.status)}`}>
+                  {b.status}
+                </span>
+                {b.status !== "Confirmée" && b.status !== "Annulée" && (
+                  <button
+                    type="button"
+                    className="booking-cancel-btn"
+                    onClick={() => handleCancelBooking(b.id)}
+                  >
+                    Annuler
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

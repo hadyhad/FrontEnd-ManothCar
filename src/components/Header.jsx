@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, CarFront, CircleUserRound, Menu, X } from "lucide-react";
+import { ArrowUpRight, CircleUserRound, Menu, X } from "lucide-react";
+import logoImg from "../logo.webp";
 
 export default function Header({ user, setUser }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,7 +9,7 @@ export default function Header({ user, setUser }) {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 24)
+      setScrolled(window.scrollY > 24);
     }
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,8 +28,8 @@ export default function Header({ user, setUser }) {
     <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       <div className="container nav-wrap">
         <Link to="/" className="brand" onClick={closeMenu}>
-          <span className="brand-mark">
-            <CarFront size={22} />
+          <span className="brand-logo-box">
+            <img src={logoImg} alt="ManothCar" />
           </span>
           <span>
             MANOTH<span className="gold">CAR</span>
@@ -60,13 +61,15 @@ export default function Header({ user, setUser }) {
 
           {user ? (
             <>
-              <NavLink
-                to="/espace-client"
-                onClick={closeMenu}
-                className="nav-account"
-              >
-                <CircleUserRound size={16} /> Mon espace
-              </NavLink>
+              {user.role === "client" && (
+                <NavLink
+                  to="/espace-client"
+                  onClick={closeMenu}
+                  className="nav-account"
+                >
+                  <CircleUserRound size={16} /> Mon espace
+                </NavLink>
+              )}
               {user.role === "admin" && (
                 <NavLink to="/admin" onClick={closeMenu}>
                   Administration
@@ -86,4 +89,3 @@ export default function Header({ user, setUser }) {
     </header>
   );
 }
-

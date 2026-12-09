@@ -1,0 +1,243 @@
+.res-page {
+  --res-gold: #c9a45c;
+  --res-ink: #111111;
+  --res-cream: #efebe3;
+  --res-line: #3a372f;
+  --res-error: #ff7a6b;
+  padding: 48px 0 96px;
+}
+
+.res-container {
+  width: min(1180px, 100% - 32px);
+  margin: 0 auto;
+}
+
+.res-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--res-gold);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+.res-back:hover {
+  text-decoration: underline;
+}
+
+.res-page h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 8px;
+}
+.res-lead {
+  max-width: 60ch;
+  color: #b9b4a8;
+  margin: 0 0 36px;
+  line-height: 1.6;
+}
+
+.res-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Formulaire ---------- */
+.res-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 36px;
+}
+.res-form legend {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 0 0 14px;
+  margin-bottom: 18px;
+  width: 100%;
+  border-bottom: 1px solid var(--res-line);
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.res-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.res-field label {
+  font-size: 13px;
+  color: #cfc9bb;
+}
+.res-field input {
+  height: 48px;
+  padding: 0 14px;
+  background: #1a1916;
+  color: #f3efe6;
+  border: 1px solid var(--res-line);
+  border-radius: 2px;
+  font: inherit;
+  color-scheme: dark;
+}
+.res-field input::placeholder {
+  color: #7d786c;
+}
+.res-field input:read-only {
+  background: #141310;
+  color: #a8a396;
+  border-color: #2c2a24;
+  cursor: not-allowed;
+}
+.res-field input:focus-visible,
+.res-check input:focus-visible,
+.res-btn:focus-visible {
+  outline: 2px solid var(--res-gold);
+  outline-offset: 2px;
+}
+.res-field.has-error input {
+  border-color: var(--res-error);
+}
+
+.res-error {
+  font-size: 13px;
+  color: var(--res-error);
+}
+
+.res-check label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cfc9bb;
+  cursor: pointer;
+}
+.res-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--res-gold);
+  flex: none;
+}
+.res-check.has-error label {
+  color: var(--res-error);
+}
+
+/* ---------- Récapitulatif ---------- */
+.res-summary {
+  position: sticky;
+  top: 96px;
+  background: var(--res-cream);
+  color: var(--res-ink);
+  padding: 28px;
+}
+.res-summary h2 {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6d2f;
+  margin: 0 0 14px;
+}
+.res-car {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+.res-summary dl {
+  margin: 0 0 24px;
+}
+.res-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #d8d2c4;
+  font-size: 14px;
+}
+.res-summary dt {
+  color: #5c574b;
+}
+.res-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+.res-total {
+  border-bottom: 0 !important;
+  font-size: 16px !important;
+}
+
+.res-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  background: var(--res-gold);
+  color: var(--res-ink);
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.res-btn:hover:not(:disabled) {
+  background: #d8b571;
+}
+.res-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.res-hint {
+  color: #5c574b;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.res-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #5c574b;
+  margin: 16px 0 0;
+}
+.res-note svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.res-empty {
+  text-align: center;
+  padding: 80px 0;
+}
+.res-empty p {
+  margin: 0 0 20px;
+}
+.res-empty .res-btn {
+  width: auto;
+  display: inline-flex;
+  padding: 0 28px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .res-layout {
+    grid-template-columns: 1fr;
+  }
+  .res-summary {
+    position: static;
+    order: -1;
+  }
+}
+@media (max-width: 560px) {
+  .res-grid {
+    grid-template-columns: 1fr;
+  }
+}

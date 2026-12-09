@@ -1,15 +1,46 @@
 import { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { initialCars, readStore, writeStore } from "./data";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
 import CarDetail from "./pages/CarDetail";
+import Reservation from "./pages/Reservation";
 import Auth from "./pages/Auth";
 import ClientSpace from "./pages/ClientSpace";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+
+function ProtectedRoute({ user, allowedRole, children }) {
+  if (!user) {
+    return <Navigate to="/connexion" replace />;
+  }
+
+  if (allowedRole && user.role !== allowedRole) {
+    return (
+      <Navigate
+        to={user.role === "admin" ? "/admin" : "/espace-client"}
+        replace
+      />
+    );
+  }
+
+  return children;
+}
+
+function GuestOnlyRoute({ user, children }) {
+  if (user) {
+    return (
+      <Navigate
+        to={user.role === "admin" ? "/admin" : "/espace-client"}
+        replace
+      />
+    );
+  }
+
+  return children;
+}
 
 export default function App() {
   const [cars, setCars] = useState(() => readStore("manoth_cars", initialCars));
@@ -19,15 +50,15 @@ export default function App() {
   const [user, setUser] = useState(() => readStore("manoth_user", null));
 
   useEffect(() => {
-    writeStore("manoth_cars", cars);
+    writeStore("manoth_cars", cars)
   }, [cars]);
 
   useEffect(() => {
-    writeStore("manoth_bookings", bookings);
+    writeStore("manoth_bookings", bookings)
   }, [bookings]);
 
   useEffect(() => {
-    writeStore("manoth_user", user);
+    writeStore("manoth_user", user)
   }, [user]);
 
   return (
@@ -44,30 +75,53 @@ export default function App() {
             }
           />
           <Route
+            path="/reservation/:id"
+            element={
+              <Reservation cars={cars} user={user} setBookings={setBookings} />
+            }
+          />
+          <Route
             path="/connexion"
-            element={<Auth mode="login" setUser={setUser} />}
+            element={
+              <GuestOnlyRoute user={user}>
+                <Auth mode="login" setUser={setUser} />
+              </GuestOnlyRoute>
+            }
           />
           <Route
             path="/inscription"
-            element={<Auth mode="register" setUser={setUser} />}
+            element={
+              <GuestOnlyRoute user={user}>
+                <Auth mode="register" setUser={setUser} />
+              </GuestOnlyRoute>
+            }
           />
           <Route
             path="/espace-client"
             element={
-              <ClientSpace user={user} setUser={setUser} bookings={bookings} />
+              <ProtectedRoute user={user} allowedRole="client">
+                <ClientSpace
+                  user={user}
+                  setUser={setUser}
+                  bookings={bookings}
+                  setBookings={setBookings}
+                />
+              </ProtectedRoute>
             }
           />
           <Route
             path="/admin"
             element={
-              <Admin
-                user={user}
-                setUser={setUser}
-                cars={cars}
-                setCars={setCars}
-                bookings={bookings}
-                setBookings={setBookings}
-              />
+              <ProtectedRoute user={user} allowedRole="admin">
+                <Admin
+                  user={user}
+                  setUser={setUser}
+                  cars={cars}
+                  setCars={setCars}
+                  bookings={bookings}
+                  setBookings={setBookings}
+                />
+              </ProtectedRoute>
             }
           />
           <Route path="*" element={<NotFound />} />
@@ -75,5 +129,5 @@ export default function App() {
       </main>
       <Footer />
     </>
-  );
+  )
 }
